@@ -77,6 +77,19 @@ void set_safety_mode(uint16_t mode, uint16_t param) {
       }
       can_silent = false;
       break;
+    case SAFETY_MAZDA:
+      set_intercept_relay(true, false);
+      heartbeat_counter = 0U;
+      heartbeat_lost = false;
+      // With the torque interceptor installed, bus 1 must reach the OBD-II pins
+      // where the device sits on the comma power chain (same wiring as the pedal).
+      if (GET_FLAG(param, MAZDA_PARAM_TORQUE_INTERCEPTOR)) {
+        current_board->set_can_mode(CAN_MODE_OBD_CAN2);
+      } else {
+        current_board->set_can_mode(CAN_MODE_NORMAL);
+      }
+      can_silent = false;
+      break;
     default:
       set_intercept_relay(true, false);
       heartbeat_counter = 0U;
