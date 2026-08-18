@@ -81,9 +81,9 @@ void set_safety_mode(uint16_t mode, uint16_t param) {
       set_intercept_relay(true, false);
       heartbeat_counter = 0U;
       heartbeat_lost = false;
-      // With the torque interceptor installed, bus 1 must reach the OBD-II pins
-      // where the device sits on the comma power chain (same wiring as the pedal).
-      if (GET_FLAG(param, MAZDA_PARAM_TORQUE_INTERCEPTOR)) {
+      // TI1 (GEN1 cars) reaches bus 1 through the OBD-II pins, where the device sits
+      // on the comma power chain. TI2 (GEN2/GEN3) uses the aux bus as-is.
+      if (GET_FLAG(param, MAZDA_PARAM_GEN1) && GET_FLAG(param, MAZDA_PARAM_TORQUE_INTERCEPTOR)) {
         current_board->set_can_mode(CAN_MODE_OBD_CAN2);
       } else {
         current_board->set_can_mode(CAN_MODE_NORMAL);
